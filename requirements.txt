@@ -1,0 +1,7 @@
+Flask
+Flask-Mail
+Flask-WTF
+Flask-Limiter
+email_validator
+requests
+python-dotenv

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{{ payment_link.title }}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+
+    <div class="card">
+
+        <h1>{{ payment_link.title }}</h1>
+
+        <p>{{ payment_link.description }}</p>
+
+        <hr>
+
+        <h2>
+            ₦{{ payment_link.amount / 100 }}
+        </h2>
+
+        <p style="color: gray;">
+            Secure payment powered by DD Payment
+        </p>
+
+    </div>
+
+    <div class="card">
+
+        <h3>Complete Payment</h3>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="alert alert-{{ 'success' if category == 'success' else 'error' }}">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <form method="POST">
+            {{ form.hidden_tag() }}
+
+            <div class="form-group">
+                {{ form.email.label }}
+                {{ form.email(class="form-control") }}
+                {% if form.email.errors %}
+                    <div class="error">
+                        {% for error in form.email.errors %}
+                            {{ error }}
+                        {% endfor %}
+                    </div>
+                {% endif %}
+            </div>
+
+            {{ form.submit(class="btn") }}
+
+        </form>
+
+    </div>
+
+</div>
+
+</body>
+</html>

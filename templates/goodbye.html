@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Goodbye</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f8fafc;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .card {
+            background: white;
+            padding: 30px;
+            border-radius: 16px;
+            box-shadow: 0 20px 50px rgba(15, 23, 42, 0.12);
+            max-width: 420px;
+            text-align: center;
+        }
+        .card h1 {
+            margin: 0 0 15px;
+            font-size: 28px;
+            color: #1f2937;
+        }
+        .card p {
+            color: #475569;
+            line-height: 1.6;
+            margin-bottom: 25px;
+        }
+        .btn {
+            display: inline-block;
+            background: #ef4444;
+            color: white;
+            text-decoration: none;
+            padding: 12px 24px;
+            border-radius: 999px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h1>{{ goodbye_message }}</h1>
+        <p>Thanks for using DD Payment. When you’re ready, click below to complete logout.</p>
+        <form action="/confirm-logout" method="POST">
+            <button class="btn" type="submit">Logout completely</button>
+        </form>
+    </div>
+</body>
+</html>

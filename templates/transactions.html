@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Payment Dashboard</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #f4f6f9;
+            margin: 0;
+            padding: 20px;
+        }
+
+        h2 {
+            margin-bottom: 20px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .card {
+            background: white;
+            padding: 15px;
+            border-radius: 10px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+        }
+
+        .value {
+            font-size: 22px;
+            font-weight: bold;
+            margin-top: 5px;
+        }
+
+        .success { color: green; }
+        .failed { color: red; }
+        .pending { color: orange; }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        th {
+            background: #111;
+            color: white;
+            padding: 10px;
+        }
+
+        td {
+            padding: 10px;
+            text-align: center;
+            border-bottom: 1px solid #eee;
+        }
+
+        tr:hover {
+            background: #f1f1f1;
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .btn {
+            padding: 10px 15px;
+            background: black;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+        }
+
+        .small {
+            font-size: 13px;
+            color: gray;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="topbar">
+    <h2>💳 Payment Dashboard</h2>
+    <a class="btn" href="/">New Payment</a>
+</div>
+
+<!-- 🔹 METRICS -->
+<div class="grid">
+
+    <div class="card">
+        <div class="small">Total Transactions</div>
+        <div class="value">{{ total }}</div>
+    </div>
+
+    <div class="card">
+        <div class="small">Successful</div>
+        <div class="value success">{{ success }}</div>
+    </div>
+
+    <div class="card">
+        <div class="small">Failed</div>
+        <div class="value failed">{{ failed }}</div>
+    </div>
+
+    <div class="card">
+        <div class="small">Revenue</div>
+        <div class="value">₦{{ (revenue or 0) / 100 }}</div>
+    </div>
+
+    <div class="card">
+        <div class="small">Success Rate</div>
+        <div class="value">{{ success_rate | round(2) }}%</div>
+    </div>
+
+</div>
+
+<!-- 🔹 TABLE -->
+<table>
+    <tr>
+        <th>ID</th>
+        <th>Email</th>
+        <th>Amount (₦)</th>
+        <th>Reference</th>
+        <th>Status</th>
+    </tr>
+
+    {% for row in transactions %}
+    <tr>
+        <td>{{ row[0] }}</td>
+        <td>{{ row[1] }}</td>
+        <td>{{ row[2] / 100 }}</td>
+        <td>{{ row[3] }}</td>
+        <td class="
+            {% if row[4] == 'success' %}success
+            {% elif row[4] == 'failed' %}failed
+            {% else %}pending
+            {% endif %}
+        ">
+            {{ row[4] }}
+        </td>
+    </tr>
+    {% endfor %}
+
+</table>
+
+</body>
+</html>

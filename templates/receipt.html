@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Payment Receipt</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+
+    <div class="card" style="text-align: center;">
+
+        <h1 style="color: green;">Payment Successful ✅</h1>
+
+        <p>Thank you for your payment</p>
+
+    </div>
+
+    <div class="card">
+
+        <h2>Transaction Details</h2>
+
+        <p><strong>Reference:</strong> {{ transaction.reference }}</p>
+
+        <p><strong>Email:</strong> {{ transaction.customer_email }}</p>
+
+        <p><strong>Amount:</strong> ₦{{ transaction.amount / 100 }}</p>
+
+        <p><strong>Status:</strong> {{ transaction.status }}</p>
+
+    </div>
+
+    <div class="card">
+
+        <h3>What happens next?</h3>
+
+        <p>
+            Your payment has been recorded successfully.
+            The merchant will confirm your order shortly.
+        </p>
+
+        <a href="/">
+            <button>Return Home</button>
+        </a>
+
+    </div>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Merchant Dashboard</title>
+
+    <style>
+        body{
+            margin:0;
+            font-family: Arial;
+            background:#f4f6f9;
+        }
+
+        .nav{
+            background:#111827;
+            color:white;
+            padding:15px 25px;
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+        }
+
+        .nav a{
+            color:white;
+            margin-left:15px;
+            text-decoration:none;
+        }
+
+        .container{
+            width:90%;
+            max-width:1100px;
+            margin:30px auto;
+        }
+
+        .grid{
+            display:grid;
+            grid-template-columns:repeat(3, 1fr);
+            gap:20px;
+        }
+
+        .card{
+            background:white;
+            padding:20px;
+            border-radius:12px;
+            box-shadow:0 2px 10px rgba(0,0,0,0.06);
+        }
+
+        .big-number{
+            font-size:28px;
+            font-weight:bold;
+        }
+
+        .btn{
+            display:inline-block;
+            padding:10px 15px;
+            background:#111827;
+            color:white;
+            border-radius:8px;
+            text-decoration:none;
+            margin-top:10px;
+        }
+
+        table{
+            width:100%;
+            margin-top:10px;
+            border-collapse:collapse;
+        }
+
+        th, td{
+            text-align:left;
+            padding:10px;
+            border-bottom:1px solid #eee;
+        }
+
+        .badge{
+            padding:5px 10px;
+            border-radius:6px;
+            background:#dcfce7;
+            color:#166534;
+            font-size:12px;
+        }
+
+        .links{
+            margin-top:20px;
+        }
+
+        .link-card{
+            background:white;
+            padding:15px;
+            margin-top:10px;
+            border-radius:10px;
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+        }
+
+        .muted{
+            color:#6b7280;
+            font-size:13px;
+        }
+
+        @media(max-width:900px){
+            .grid{
+                grid-template-columns:1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- NAV -->
+<div class="nav">
+    <div><b>DD Payment</b></div>
+    <div>
+        <a href="/dashboard">Dashboard</a>
+        <a href="/create-link">Create Link</a>
+        <a href="/logout">Logout</a>
+    </div>
+</div>
+
+<div class="container">
+
+    <!-- WELCOME BANNER -->
+    {% if welcome_message %}
+    <div class="card" style="margin-bottom:20px; border-left:4px solid #2563eb; background:#eff6ff;">
+        <h3>{{ welcome_message }}</h3>
+        <p class="muted">We’re glad to have you on the DD Payment platform.</p>
+    </div>
+    {% endif %}
+
+    <!-- STATS -->
+    <div class="grid">
+
+        <div class="card">
+            <h4>Total Revenue</h4>
+            <div class="big-number">₦{{ revenue / 100 }}</div>
+            <p class="muted">All-time earnings</p>
+        </div>
+
+        <div class="card">
+            <h4>Total Links</h4>
+            <div class="big-number">{{ links|length }}</div>
+            <p class="muted">Active payment links</p>
+        </div>
+
+        <div class="card">
+            <h4>Transactions</h4>
+            <div class="big-number">{{ transactions|length }}</div>
+            <p class="muted">All payments</p>
+        </div>
+
+    </div>
+
+    <!-- CREATE BUTTON -->
+    <div class="card" style="margin-top:20px;">
+        <h3>Create Payment Link</h3>
+        <a class="btn" href="/create-link">+ New Link</a>
+    </div>
+
+    <!-- PAYSTACK CONNECT -->
+    <div class="card" style="margin-top:20px;">
+        <h3>Paystack Connection</h3>
+
+        {% if connected_account_id %}
+            <p>Connected account: <strong>{{ connected_account_id }}</strong></p>
+            <form method="POST" action="/disconnect-paystack">
+                <button class="btn">Disconnect Paystack</button>
+            </form>
+        {% else %}
+            <a class="btn" href="/connect-paystack">Connect Paystack to Receive Payments</a>
+            <p class="muted">Connect your Paystack account so funds settle directly to you and KYC is handled by Paystack.</p>
+        {% endif %}
+
+    </div>
+
+    <!-- PAYMENT LINKS -->
+    <div class="card links">
+        <h3>Your Payment Links</h3>
+
+        {% for link in links %}
+
+        <div class="link-card">
+
+            <div>
+                <b>{{ link.title }}</b><br>
+                <a class="muted" href="{{ url_for('pay_page', slug=link.slug) }}">{{ request.url_root }}pay/{{ link.slug }}</a>
+            </div>
+
+            <div>
+                ₦{{ link.amount / 100 }}
+            </div>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+    <!-- TRANSACTIONS -->
+    <div class="card" style="margin-top:20px;">
+        <h3>Recent Transactions</h3>
+
+        <table>
+            <tr>
+                <th>Email</th>
+                <th>Amount</th>
+                <th>Status</th>
+            </tr>
+
+            {% for tx in transactions %}
+            <tr>
+                <td>{{ tx.customer_email }}</td>
+                <td>₦{{ tx.amount / 100 }}</td>
+                <td>
+                    <span class="badge">{{ tx.status }}</span>
+                </td>
+            </tr>
+            {% endfor %}
+
+        </table>
+
+    </div>
+
+</div>
+
+</body>
+</html>

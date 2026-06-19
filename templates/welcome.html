@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Welcome</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #eef2ff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .card {
+            background: white;
+            padding: 30px;
+            border-radius: 16px;
+            box-shadow: 0 20px 50px rgba(15, 23, 42, 0.12);
+            max-width: 420px;
+            text-align: center;
+        }
+        .card h1 {
+            margin: 0 0 15px;
+            font-size: 28px;
+            color: #1e3a8a;
+        }
+        .card p {
+            color: #334155;
+            line-height: 1.6;
+            margin-bottom: 25px;
+        }
+        .btn {
+            display: inline-block;
+            background: #2563eb;
+            color: white;
+            text-decoration: none;
+            padding: 12px 24px;
+            border-radius: 999px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h1>{{ welcome_message }}</h1>
+        <p>We’re preparing your dashboard now. Click below to continue.</p>
+        <a class="btn" href="/dashboard">Go to Dashboard</a>
+    </div>
+</body>
+</html>
